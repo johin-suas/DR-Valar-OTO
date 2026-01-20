@@ -1,0 +1,179 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+html, body {
+  overflow-x: hidden;
+}
+
+@layer base {
+  :root {
+    --background: 178 45% 97%;
+    --foreground: 180 35% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 180 35% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 180 35% 12%;
+
+    --primary: 174 62% 32%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 178 48% 92%;
+    --secondary-foreground: 180 35% 12%;
+
+    --muted: 180 30% 94%;
+    --muted-foreground: 180 25% 40%;
+
+    --accent: 38 95% 58%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 180 25% 85%;
+    --input: 180 25% 85%;
+    --ring: 174 62% 32%;
+
+    --radius: 0.75rem;
+
+    --value-tag: 38 98% 85%;
+    --value-tag-foreground: 38 95% 32%;
+
+    --gradient-primary: linear-gradient(135deg, hsl(174 62% 32%) 0%, hsl(174 58% 42%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(38 95% 58%) 0%, hsl(38 98% 68%) 100%);
+    --gradient-hero: linear-gradient(180deg, hsl(178 48% 98%) 0%, hsl(178 48% 92%) 100%);
+
+    --shadow-card: 0 2px 12px -2px hsl(180 35% 12% / 0.12);
+    --shadow-elevated: 0 8px 28px -4px hsl(180 35% 12% / 0.18);
+
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .dark {
+    --background: 180 35% 8%;
+    --foreground: 0 0% 98%;
+
+    --card: 180 30% 12%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 180 30% 12%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 174 58% 48%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 180 30% 18%;
+    --secondary-foreground: 0 0% 98%;
+
+    --muted: 180 30% 18%;
+    --muted-foreground: 180 20% 65%;
+
+    --accent: 38 95% 58%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 62.8% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 180 30% 22%;
+    --input: 180 30% 22%;
+    --ring: 174 58% 48%;
+
+    --value-tag: 38 90% 22%;
+    --value-tag-foreground: 38 98% 75%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading;
+  }
+}
+
+@layer utilities {
+  /* animated hero background shift */
+  @keyframes gradient-hero {
+    0%,100% { filter: hue-rotate(0deg); }
+    50% { filter: hue-rotate(10deg); }
+  }
+  .animate-gradient-hero { animation: gradient-hero 14s ease-in-out infinite; }
+
+  /* floating blobs */
+  @keyframes float-slow {
+    0%,100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+  @keyframes float-slower {
+    0%,100% { transform: translateY(0px); }
+    50% { transform: translateY(12px); }
+  }
+  .animate-float-slow { animation: float-slow 7s ease-in-out infinite; }
+  .animate-float-slower { animation: float-slower 10s ease-in-out infinite; }
+
+  /* heading shine */
+  @keyframes shine {
+    0%   { background-position: -200% center; }
+    100% { background-position: 200% center; }
+  }
+  .animate-shine {
+    background-size: 200% auto;
+    animation: shine 6s linear infinite;
+  }
+
+  /* image shimmer overlay */
+  @keyframes shimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+  }
+  .animate-shimmer {
+    opacity: .0;
+    mix-blend: overlay;
+    transform: translateX(-100%);
+    animation: shimmer 2.5s ease-in-out .6s infinite;
+  }
+
+  /* soft noise texture (optional; supply a tiny noise png if you have one) */
+  .noise-texture {
+    background-image: radial-gradient(rgba(0,0,0,.05) 1px, transparent 1px);
+    background-size: 3px 3px;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+}
+
+
+@layer utilities {
+  @keyframes pricing-pulse {
+    0% {
+      opacity: 0.45;
+      transform: scale(0.98);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    100% {
+      opacity: 0.45;
+      transform: scale(0.98);
+    }
+  }
+
+  .animate-pricing-pulse {
+    animation: pricing-pulse 7s ease-in-out infinite;
+  }
+}
